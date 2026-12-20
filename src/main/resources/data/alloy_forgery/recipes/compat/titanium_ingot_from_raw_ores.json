@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:raw_materials/titanium"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/titanium"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "inputs": [
+    {
+      "tag": "forge:raw_materials/titanium",
+      "count": 2
+    }
+  ],
+  "output": {
+    "priority": [
+      "techreborn:titanium_ingot",
+      "modern_industrialization:titanium_ingot"
+    ],
+    "default": "forge:ingots/titanium",
+    "count": 2
+  },
+  "overrides": {
+    "2+": {
+      "count": 3
+    }
+  },
+  "min_forge_tier": 2,
+  "fuel_per_tick": 10
+}

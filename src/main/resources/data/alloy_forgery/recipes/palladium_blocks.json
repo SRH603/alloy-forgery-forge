@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/palladium"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/raw_palladium"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "fuel_per_tick": 135,
+  "inputs": [
+    {
+      "count": 2,
+      "tag": "forge:storage_blocks/raw_palladium"
+    }
+  ],
+  "min_forge_tier": 2,
+  "output": {
+    "count": 2,
+    "default": "forge:storage_blocks/palladium",
+    "priority": [
+      "mythicmetals:palladium_block"
+    ]
+  },
+  "overrides": {
+    "3+": {
+      "count": 3
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ores/silver"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/silver"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "inputs": [
+    {
+      "tag": "forge:ores/silver"
+    }
+  ],
+  "output": {
+    "priority": [
+      "thermal:silver_ingot",
+      "mythicmetals:silver_ingot",
+      "techreborn:silver_ingot",
+      "indrev:silver_ingot",
+      "modern_industrialization:silver_ingot"
+    ],
+    "default": "forge:ingots/silver",
+    "count": 2
+  },
+  "overrides": {
+    "2": {
+      "count": 3
+    },
+    "3+": {
+      "count": 4
+    }
+  },
+  "min_forge_tier": 1,
+  "fuel_per_tick": 5
+}

@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:raw_materials/tin"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/tin"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "inputs": [
+    {
+      "tag": "forge:raw_materials/tin",
+      "count": 2
+    }
+  ],
+  "output": {
+    "priority": [
+      "mekanism:ingot_tin",
+      "thermal:tin_ingot",
+      "mythicmetals:tin_ingot",
+      "techreborn:tin_ingot",
+      "indrev:tin_ingot",
+      "modern_industrialization:tin_ingot"
+    ],
+    "default": "forge:ingots/tin",
+    "count": 3
+  },
+  "overrides": {
+    "2+": {
+      "count": 4
+    }
+  },
+  "min_forge_tier": 1,
+  "fuel_per_tick": 5
+}

@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/tungsten"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/raw_tungsten"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "fuel_per_tick": 135,
+  "inputs": [
+    {
+      "count": 2,
+      "tag": "forge:storage_blocks/raw_tungsten"
+    }
+  ],
+  "min_forge_tier": 2,
+  "output": {
+    "count": 2,
+    "default": "forge:storage_blocks/tungsten",
+    "priority": [
+      "techreborn:tungsten_block",
+      "indrev:tungsten_block",
+      "modern_industrialization:tungsten_block"
+    ]
+  },
+  "overrides": {
+    "3+": {
+      "count": 3
+    }
+  }
+}

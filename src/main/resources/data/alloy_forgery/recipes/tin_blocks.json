@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/tin"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/raw_tin"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "fuel_per_tick": 45,
+  "inputs": [
+    {
+      "count": 2,
+      "tag": "forge:storage_blocks/raw_tin"
+    }
+  ],
+  "min_forge_tier": 1,
+  "output": {
+    "count": 3,
+    "default": "forge:storage_blocks/tin",
+    "priority": [
+      "mekanism:block_tin",
+      "thermal:tin_block",
+      "mythicmetals:tin_block",
+      "techreborn:tin_block",
+      "indrev:tin_block",
+      "modern_industrialization:tin_block"
+    ]
+  },
+  "overrides": {
+    "2+": {
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:raw_materials/lead"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/lead"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "inputs": [
+    {
+      "tag": "forge:raw_materials/lead",
+      "count": 2
+    }
+  ],
+  "output": {
+    "priority": [
+      "mekanism:ingot_lead",
+      "thermal:lead_ingot",
+      "techreborn:lead_ingot",
+      "indrev:lead_ingot",
+      "modern_industrialization:lead_ingot"
+    ],
+    "default": "forge:ingots/lead",
+    "count": 3
+  },
+  "overrides": {
+    "2+": {
+      "count": 4
+    }
+  },
+  "min_forge_tier": 1,
+  "fuel_per_tick": 5
+}

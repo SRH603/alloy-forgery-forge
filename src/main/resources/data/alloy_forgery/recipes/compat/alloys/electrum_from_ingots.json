@@ -1,0 +1,46 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/gold"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/silver"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/electrum"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "inputs": [
+    {
+      "tag": "forge:ingots/gold"
+    },
+    {
+      "tag": "forge:ingots/silver"
+    }
+  ],
+  "output": {
+    "priority": [
+      "thermal:electrum_ingot",
+      "techreborn:electrum_ingot",
+      "indrev:electrum_ingot",
+      "modern_industrialization:electrum_ingot"
+    ],
+    "default": "forge:ingots/electrum",
+    "count": 2
+  },
+  "min_forge_tier": 2,
+  "fuel_per_tick": 10
+}

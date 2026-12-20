@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ores/nickel"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/nickel"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "inputs": [
+    {
+      "tag": "forge:ores/nickel"
+    }
+  ],
+  "output": {
+    "priority": [
+      "thermal:nickel_ingot",
+      "techreborn:nickel_ingot",
+      "modern_industrialization:nickel_ingot"
+    ],
+    "default": "forge:ingots/nickel",
+    "count": 2
+  },
+  "overrides": {
+    "2": {
+      "count": 3
+    },
+    "3+": {
+      "count": 4
+    }
+  },
+  "min_forge_tier": 1,
+  "fuel_per_tick": 5
+}

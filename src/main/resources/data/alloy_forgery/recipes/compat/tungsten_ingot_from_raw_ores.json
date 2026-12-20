@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:raw_materials/tungsten"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/tungsten"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "inputs": [
+    {
+      "tag": "forge:raw_materials/tungsten",
+      "count": 2
+    }
+  ],
+  "output": {
+    "priority": [
+      "techreborn:tungsten_ingot",
+      "indrev:tungsten_ingot",
+      "modern_industrialization:tungsten_ingot"
+    ],
+    "default": "forge:ingots/tungsten",
+    "count": 2
+  },
+  "overrides": {
+    "3+": {
+      "count": 3
+    }
+  },
+  "min_forge_tier": 2,
+  "fuel_per_tick": 15
+}

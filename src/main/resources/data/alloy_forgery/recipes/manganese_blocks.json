@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/manganese"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/raw_manganese"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "fuel_per_tick": 45,
+  "inputs": [
+    {
+      "count": 2,
+      "tag": "forge:storage_blocks/raw_manganese"
+    }
+  ],
+  "min_forge_tier": 1,
+  "output": {
+    "count": 3,
+    "default": "forge:storage_blocks/manganese",
+    "priority": [
+      "mythicmetals:manganese_block",
+      "modern_industrialization:manganese_block"
+    ]
+  },
+  "overrides": {
+    "2+": {
+      "count": 4
+    }
+  }
+}

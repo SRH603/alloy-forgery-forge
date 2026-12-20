@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/nickel"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/raw_nickel"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "fuel_per_tick": 45,
+  "inputs": [
+    {
+      "count": 2,
+      "tag": "forge:storage_blocks/raw_nickel"
+    }
+  ],
+  "min_forge_tier": 1,
+  "output": {
+    "count": 3,
+    "default": "forge:storage_blocks/nickel",
+    "priority": [
+      "thermal:nickel_block",
+      "techreborn:nickel_block",
+      "modern_industrialization:nickel_block"
+    ]
+  },
+  "overrides": {
+    "2+": {
+      "count": 4
+    }
+  }
+}

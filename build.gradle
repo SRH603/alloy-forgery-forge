@@ -1,0 +1,115 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.time.LocalDateTime
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = 'alloy-forgery-forge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {}
+
+        server {
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = "Jared's maven"
+        url = "https://maven.blamejared.com/"
+        content { includeGroup("mezz.jei") }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE') {
+        rename { "LICENSE_${mod_id}" }
+    }
+    from('LICENSE-AlloyForgeryJEI')
+    finalizedBy 'reobfJar'
+}
+
+tasks.matching { it.name == 'reobfJar' }.configureEach {
+    doLast { task ->
+        def jarFile = tasks.named('jar', Jar).get().archiveFile.get().asFile
+        def normalized = new File(task.temporaryDir, jarFile.name)
+        new ZipFile(jarFile).withCloseable { zip ->
+            def entries = zip.entries().toList().sort { a, b ->
+                (b.name.startsWith('META-INF/') <=> a.name.startsWith('META-INF/')) ?: a.name <=> b.name
+            }
+            new ZipOutputStream(normalized.newOutputStream()).withCloseable { out ->
+                entries.each { entry ->
+                    def copy = new ZipEntry(entry.name)
+                    copy.timeLocal = LocalDateTime.of(1980, 2, 1, 0, 0)
+                    out.putNextEntry(copy)
+                    zip.getInputStream(entry).withCloseable { out << it }
+                    out.closeEntry()
+                }
+            }
+        }
+        Files.move(normalized.toPath(), jarFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

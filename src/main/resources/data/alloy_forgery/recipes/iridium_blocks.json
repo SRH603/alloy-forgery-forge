@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/iridium"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:storage_blocks/raw_iridium"
+      }
+    }
+  ],
+  "type": "alloy_forgery:forging",
+  "fuel_per_tick": 90,
+  "inputs": [
+    {
+      "count": 2,
+      "tag": "forge:storage_blocks/raw_iridium"
+    }
+  ],
+  "min_forge_tier": 2,
+  "output": {
+    "count": 2,
+    "default": "forge:storage_blocks/iridium",
+    "priority": [
+      "techreborn:iridium_block",
+      "modern_industrialization:iridium_block"
+    ]
+  },
+  "overrides": {
+    "3+": {
+      "count": 3
+    }
+  }
+}
